@@ -8,15 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080510'/%3E%3Cpolygon points='32,12 50,22 32,32 14,22' fill='%23c084fc'/%3E%3Cpolygon points='14,22 32,32 32,52 14,42' fill='%237c3aed'/%3E%3Cpolygon points='50,22 32,32 32,52 50,42' fill='%234c1d95'/%3E%3Cpolyline points='14,22 32,32 50,22' fill='none' stroke='%23f3e8ff' stroke-width='1.5'/%3E%3Cline x1='32' y1='32' x2='32' y2='52' stroke='%23f3e8ff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #05030a;
-      --surface: rgba(16, 11, 28, 0.78);
+      --surface: rgba(16, 11, 28, 0.82);
       --surface-solid: #0f0a1b;
       --surface-elevated: #160f28;
-      --border: rgba(139, 92, 246, 0.18);
-      --border-bright: rgba(168, 85, 247, 0.48);
+      --border: rgba(139, 92, 246, 0.2);
+      --border-bright: rgba(168, 85, 247, 0.52);
       --text: #f8fafc;
       --text-muted: #9890ad;
       --purple: #8b5cf6;
@@ -38,14 +38,14 @@
 
     .cursor-glow {
       position: fixed;
-      width: 660px;
-      height: 660px;
+      width: 720px;
+      height: 720px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.13) 0%, transparent 65%);
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: -1;
-      transition: left 0.16s ease-out, top 0.16s ease-out;
+      transition: left 0.14s ease-out, top 0.14s ease-out;
     }
 
     .ambient-top {
@@ -53,7 +53,7 @@
       top: -240px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1080px;
+      width: 1200px;
       height: 540px;
       background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.24) 0%, transparent 72%);
       pointer-events: none;
@@ -62,16 +62,18 @@
 
     a { color: inherit; text-decoration: none; }
 
+    /* Единый полноширинный контейнер на 100% рабочей области */
     .container {
-      max-width: 1200px;
+      width: 100%;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
     .reveal {
       opacity: 0;
       transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -83,7 +85,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(5, 3, 10, 0.84);
+      background: rgba(5, 3, 10, 0.86);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -112,7 +114,7 @@
 
     .nav-links {
       display: flex;
-      gap: 26px;
+      gap: 24px;
       font-size: 14px;
       font-weight: 500;
       color: var(--text-muted);
@@ -130,7 +132,7 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      padding: 11px 20px;
+      padding: 12px 22px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
@@ -142,11 +144,11 @@
     .btn-primary {
       background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
       color: #fff;
-      box-shadow: 0 4px 24px rgba(139, 92, 246, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 24px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 34px rgba(168, 85, 247, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 34px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .btn-ghost {
@@ -155,13 +157,13 @@
       color: var(--text);
     }
     .btn-ghost:hover {
-      background: rgba(139, 92, 246, 0.12);
+      background: rgba(139, 92, 246, 0.14);
       border-color: var(--border-bright);
     }
 
-    /* Hero */
+    /* Первый экран */
     .hero {
-      padding: 88px 0 96px;
+      padding: 80px 0 92px;
       text-align: center;
     }
 
@@ -169,13 +171,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 15px;
+      padding: 6px 16px;
       border-radius: 999px;
       background: rgba(139, 92, 246, 0.1);
       border: 1px solid var(--border-bright);
       font-size: 13px;
       color: #e9d5ff;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .pulse-dot {
@@ -193,11 +195,11 @@
     }
 
     h1 {
-      font-size: clamp(36px, 5.4vw, 64px);
+      font-size: clamp(36px, 5.2vw, 64px);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 1.07;
-      max-width: 880px;
+      max-width: 960px;
       margin: 0 auto 22px;
     }
 
@@ -210,7 +212,7 @@
     .hero-desc {
       font-size: 18px;
       color: var(--text-muted);
-      max-width: 650px;
+      max-width: 720px;
       margin: 0 auto 36px;
     }
 
@@ -222,7 +224,7 @@
     }
 
     .hero-buttons .btn {
-      padding: 15px 28px;
+      padding: 15px 30px;
       font-size: 15px;
     }
 
@@ -233,9 +235,10 @@
       color: var(--text-muted);
     }
 
-    /* Превью студии */
+    /* Полноширинное интерактивное превью студии */
     .showcase {
-      margin-top: 62px;
+      width: 100%;
+      margin-top: 56px;
       background: var(--surface);
       backdrop-filter: blur(20px);
       border: 1px solid var(--border-bright);
@@ -249,7 +252,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 20px;
+      padding: 14px 22px;
       background: rgba(8, 5, 15, 0.94);
       border-bottom: 1px solid var(--border);
     }
@@ -263,31 +266,31 @@
       font-size: 12px;
       color: #c4b5fd;
       background: rgba(139, 92, 246, 0.08);
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 6px;
       border: 1px solid var(--border);
     }
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 280px 1fr;
       min-height: 370px;
     }
 
     .side-nav {
       border-right: 1px solid var(--border);
-      padding: 16px;
-      background: rgba(9, 6, 17, 0.6);
+      padding: 18px;
+      background: rgba(9, 6, 17, 0.65);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .side-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
@@ -297,9 +300,9 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .side-btn:hover { background: rgba(139, 92, 246, 0.08); color: #fff; }
+    .side-btn:hover { background: rgba(139, 92, 246, 0.09); color: #fff; }
     .side-btn.active {
-      background: rgba(139, 92, 246, 0.18);
+      background: rgba(139, 92, 246, 0.2);
       border-color: var(--border-bright);
       color: #fff;
       font-weight: 600;
@@ -307,9 +310,9 @@
 
     .hw-box {
       margin-top: auto;
-      padding: 12px;
+      padding: 14px;
       border-radius: 10px;
-      background: rgba(139, 92, 246, 0.07);
+      background: rgba(139, 92, 246, 0.08);
       border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -318,7 +321,7 @@
     }
 
     .stage {
-      padding: 28px;
+      padding: 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -327,23 +330,23 @@
     .msg-u {
       background: linear-gradient(135deg, #7c3aed, #5b21b6);
       color: #fff;
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-radius: 12px 12px 2px 12px;
       font-size: 14px;
-      max-width: 75%;
+      max-width: 72%;
       margin-left: auto;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .msg-a {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      padding: 16px 18px;
+      padding: 18px 20px;
       border-radius: 12px 12px 12px 2px;
       font-size: 14px;
       color: #e2e8f0;
-      max-width: 88%;
-      min-height: 82px;
+      max-width: 90%;
+      min-height: 86px;
     }
 
     .typing-cursor::after {
@@ -356,24 +359,33 @@
     @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
     .stage-foot {
-      margin-top: 20px;
+      margin-top: 22px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
-      gap: 20px;
+      justify-content: space-between;
       flex-wrap: wrap;
+      gap: 16px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    /* Общие стили секций */
+    /* Общие секции */
     section {
-      padding: 96px 0;
+      padding: 88px 0;
       border-top: 1px solid var(--border);
     }
 
-    .sec-head { margin-bottom: 52px; }
+    .sec-head {
+      width: 100%;
+      margin-bottom: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
     .sec-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
@@ -384,88 +396,196 @@
       margin-bottom: 8px;
     }
     .sec-head h2 {
-      font-size: clamp(28px, 3.8vw, 42px);
+      font-size: clamp(28px, 3.6vw, 42px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 12px;
     }
     .sec-head p {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text-muted);
-      max-width: 620px;
+      max-width: 520px;
     }
 
-    .cards-3 {
+    /* Полноширинные преимущества (100% ширины строки) */
+    .advantages-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .adv-row {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
+      grid-template-columns: 72px 280px 1fr 220px;
+      align-items: center;
+      gap: 24px;
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px;
-      transition: border-color 0.2s, transform 0.2s;
+      padding: 22px 28px;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
     }
-    .card:hover {
+    .adv-row:hover {
       border-color: var(--border-bright);
-      transform: translateY(-2px);
+      background: var(--surface-elevated);
+      transform: translateX(4px);
     }
-    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--text-muted); }
 
-    /* Выделенный блок: Вход с телефона по QR */
-    .qr-spotlight {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+    .adv-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #c084fc;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid var(--border-bright);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
       align-items: center;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, var(--surface-solid) 65%);
+      justify-content: center;
+    }
+
+    .adv-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .adv-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .adv-badge {
+      justify-self: end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid var(--border);
+      color: #e9d5ff;
+      white-space: nowrap;
+    }
+
+    /* Интерактивный пошаговый мануал с живой печатью */
+    .manual-box {
+      width: 100%;
+      background: var(--surface-solid);
       border: 1px solid var(--border-bright);
       border-radius: 18px;
-      padding: 40px;
+      overflow: hidden;
+    }
+
+    .manual-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 5, 16, 0.85);
+    }
+
+    .m-tab {
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .m-tab:last-child { border-right: none; }
+    .m-tab:hover { color: #fff; background: rgba(139, 92, 246, 0.08); }
+    .m-tab.active {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.18);
+      box-shadow: inset 0 -2px 0 #a855f7;
+    }
+
+    .m-tab span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #c084fc;
+      margin-bottom: 4px;
+    }
+
+    .manual-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 32px;
+      align-items: center;
+    }
+
+    .manual-terminal {
+      background: #06040c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #d8b4fe;
+      min-height: 170px;
+      line-height: 1.75;
+    }
+
+    /* Блок мобильного QR-доступа на всю ширину */
+    .qr-spotlight {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14) 0%, var(--surface-solid) 65%);
+      border: 1px solid var(--border-bright);
+      border-radius: 18px;
+      padding: 42px;
     }
 
     .qr-steps {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
     .qr-step {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      background: rgba(8, 5, 16, 0.65);
+      background: rgba(8, 5, 16, 0.7);
       border: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 18px;
       border-radius: 12px;
     }
 
     .qr-num {
+      display: inline-block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       font-weight: 700;
       color: #c084fc;
-      background: rgba(139, 92, 246, 0.16);
-      padding: 4px 9px;
+      background: rgba(139, 92, 246, 0.18);
+      padding: 3px 9px;
       border-radius: 6px;
+      margin-bottom: 10px;
     }
 
     .phone-card {
       background: #080511;
       border: 2px solid var(--border-bright);
-      border-radius: 26px;
-      padding: 24px;
+      border-radius: 24px;
+      padding: 26px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(168, 85, 247, 0.18);
       text-align: center;
     }
 
     .qr-svg-box {
-      width: 168px;
-      height: 168px;
+      width: 164px;
+      height: 164px;
       margin: 16px auto;
       padding: 12px;
       background: #fff;
@@ -475,18 +595,24 @@
       justify-content: center;
     }
 
-    /* Подробный подбор под железо */
+    /* Подбор под железо на всю ширину */
     .vram-panel {
+      width: 100%;
       background: var(--surface-solid);
       border: 1px solid var(--border-bright);
       border-radius: 16px;
       padding: 36px;
     }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
     .pill {
-      padding: 10px 18px;
-      border-radius: 9px;
+      padding: 12px 16px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -494,21 +620,22 @@
       font-size: 13px;
       cursor: pointer;
       transition: all 0.15s;
+      text-align: center;
     }
     .pill.active, .pill:hover {
-      background: rgba(139, 92, 246, 0.22);
+      background: rgba(139, 92, 246, 0.24);
       border-color: var(--purple-bright);
       color: #fff;
     }
 
     .vram-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
       background: #07040e;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 26px;
+      padding: 28px;
     }
 
     .model-tags {
@@ -521,7 +648,7 @@
     .m-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 6px;
       background: rgba(139, 92, 246, 0.14);
       border: 1px solid var(--border);
@@ -534,23 +661,24 @@
       flex-direction: column;
       gap: 10px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-muted);
       border-left: 1px solid var(--border);
-      padding-left: 22px;
+      padding-left: 24px;
     }
     .spec-list li b { color: #fff; }
 
-    /* Тарифы и развёрнутое сравнение Pro */
+    /* Тарифы и таблица сравнения НА ВСЮ ШИРИНУ (100%) */
     .plans {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 26px;
-      max-width: 960px;
-      margin: 0 auto 52px;
+      gap: 24px;
+      margin-bottom: 32px;
     }
 
     .plan {
+      width: 100%;
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -590,11 +718,8 @@
     .plan-ul li { display: flex; gap: 10px; }
     .plan-ul .ok { color: #c084fc; font-weight: 700; }
 
-    /* Таблица сравнения редакций */
     .compare-table {
       width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
       border-collapse: collapse;
       background: var(--surface-solid);
       border: 1px solid var(--border);
@@ -603,31 +728,85 @@
       font-size: 14px;
     }
     .compare-table th, .compare-table td {
-      padding: 15px 20px;
+      padding: 16px 24px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
     .compare-table th {
-      background: rgba(139, 92, 246, 0.08);
+      background: rgba(139, 92, 246, 0.1);
       font-weight: 700;
     }
     .compare-table tr:last-child td { border-bottom: none; }
 
-    /* FAQ */
+    /* Ежемесячный розыгрыш ключей и калькулятор билетов на всю ширину */
+    .raffle-panel {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, var(--surface-solid) 60%);
+      border: 1px solid var(--border-bright);
+      border-radius: 18px;
+      padding: 40px;
+    }
+
+    .countdown-row {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .cd-box {
+      background: #080511;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      min-width: 78px;
+      text-align: center;
+    }
+    .cd-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .ticket-calc {
+      background: #080511;
+      border: 1px solid var(--border-bright);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .range-slider {
+      width: 100%;
+      margin: 16px 0;
+      accent-color: #9333ea;
+      cursor: pointer;
+    }
+
+    /* FAQ на всю ширину */
     .faq-list {
-      max-width: 860px;
-      margin: 0 auto;
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .faq-item {
+      width: 100%;
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px 24px;
+      padding: 20px 26px;
       cursor: pointer;
+      transition: border-color 0.2s;
     }
+    .faq-item:hover { border-color: var(--border-bright); }
     .faq-q {
       font-weight: 700;
       font-size: 16px;
@@ -643,12 +822,13 @@
     }
     .faq-item.open .faq-a { display: block; }
 
-    /* Баннер Telegram-канала */
+    /* Баннер Telegram-канала на всю ширину */
     .tg-banner {
+      width: 100%;
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(16, 12, 28, 0.92));
       border: 1px solid var(--border-bright);
       border-radius: 16px;
-      padding: 36px;
+      padding: 36px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -674,7 +854,7 @@
       background: #110c1f;
       border: 1px solid var(--border-bright);
       border-radius: 16px;
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       padding: 28px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
@@ -721,8 +901,12 @@
       gap: 16px;
     }
 
-    @media (max-width: 900px) {
-      .cards-3, .qr-spotlight, .vram-grid, .plans, .showcase-grid { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .adv-row { grid-template-columns: 1fr; gap: 12px; }
+      .adv-badge { justify-self: start; }
+      .manual-tabs, .pills, .qr-steps, .plans, .showcase-grid, .manual-body, .qr-spotlight, .vram-grid, .raffle-panel {
+        grid-template-columns: 1fr;
+      }
       .spec-list { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
       .nav-links { display: none; }
     }
@@ -735,7 +919,6 @@
   <header>
     <div class="container nav">
       <a href="#" class="logo">
-        <!-- Изометрический 3D-куб -->
         <svg class="cube-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="32,6 56,19 32,32 8,19" fill="#c084fc"/>
           <polygon points="8,19 32,32 32,58 8,45" fill="#7c3aed"/>
@@ -746,11 +929,12 @@
         <span>TheBrand <span style="color:#a855f7;">AI</span></span>
       </a>
       <nav class="nav-links">
+        <a href="#advantages">Преимущества</a>
+        <a href="#manual">Мануал</a>
         <a href="#mobile-qr">Доступ с телефона</a>
-        <a href="#hardware">Совместимость</a>
+        <a href="#hardware">Железо</a>
         <a href="#pricing">Pro vs Free</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://t.me/TheBrandAI_channel" target="_blank">Канал</a>
+        <a href="#raffle">Розыгрыш</a>
       </nav>
       <div class="nav-actions">
         <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost">Бот ключей</a>
@@ -783,10 +967,10 @@
           </a>
         </div>
         <div class="hero-subline">
-          Windows 10 / 11 · NVIDIA (CUDA), AMD (ROCm / Vulkan) и CPU · Полная приватность данных
+          Windows 10 / 11 · NVIDIA (CUDA), AMD (ROCm / Vulkan) и CPU · Экономия от 25 000 ₽/год на облачных подписках
         </div>
 
-        <!-- Интерактивное превью -->
+        <!-- Полноширинное интерактивное превью -->
         <div class="showcase reveal">
           <div class="showcase-bar">
             <div class="dots"><span></span><span></span><span></span></div>
@@ -821,7 +1005,100 @@
       </div>
     </section>
 
-    <!-- Выделенная секция: Вход с телефона по QR -->
+    <!-- Полноширинные преимущества на всю строку (100%) -->
+    <section id="advantages" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Архитектура и преимущества</div>
+            <h2>Почему локальный ИИ-центр лучше облаков</h2>
+          </div>
+          <p>Каждый модуль растянут под полную автоматизацию: от проверки железа при старте до удалённого моста на смартфон.</p>
+        </div>
+
+        <div class="advantages-list">
+          <div class="adv-row">
+            <div class="adv-num">01</div>
+            <div class="adv-title">Полная независимость от подписок</div>
+            <div class="adv-desc">Никаких ежемесячных списаний по 20–30$, региональных блокировок, VPN и лимитов на количество сообщений в час.</div>
+            <div class="adv-badge">0 ₽ за токены</div>
+          </div>
+          <div class="adv-row">
+            <div class="adv-num">02</div>
+            <div class="adv-title">Автодиагностика видеокарты и ОЗУ</div>
+            <div class="adv-desc">Мастер установки сам определяет модель NVIDIA/AMD, доступную видеопамять (VRAM) и выставляет точное квантование без вылетов.</div>
+            <div class="adv-badge">CUDA / Vulkan / CPU</div>
+          </div>
+          <div class="adv-row">
+            <div class="adv-num">03</div>
+            <div class="adv-title">Личный VPS-туннель + QR-доступ</div>
+            <div class="adv-desc">Сканируешь QR-код камерой iPhone или Android — и общаешься со своей домашней 32B-моделью с учёбы, работы или в дороге.</div>
+            <div class="adv-badge">Без белого IP</div>
+          </div>
+          <div class="adv-row">
+            <div class="adv-num">04</div>
+            <div class="adv-title">24 нейросети + 5 моделей без цензуры</div>
+            <div class="adv-desc">В каталоге собраны лучшие модели для кода, рассуждений, анализа PDF, зрения (Vision) и 5 специальных сборок Abliterated без отказов.</div>
+            <div class="adv-badge">От 3B до 32B</div>
+          </div>
+          <div class="adv-row">
+            <div class="adv-num">05</div>
+            <div class="adv-title">100% приватность рабочих данных</div>
+            <div class="adv-desc">Исходный код, финансовые таблицы, договоры и переписки обрабатываются исключительно в памяти твоего компьютера.</div>
+            <div class="adv-badge">Local Encrypted</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивный подробный мануал с живой печатью -->
+    <section id="manual" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Подробный мануал</div>
+            <h2>Как разворачивается система за 4 шага</h2>
+          </div>
+          <p>Кликай по этапам ниже, чтобы посмотреть, что происходит внутри установщика и как подключить все модули.</p>
+        </div>
+
+        <div class="manual-box">
+          <div class="manual-tabs">
+            <button class="m-tab active" onclick="selectManual(0, this)">
+              <span>ЭТАП 01</span>
+              Запуск и диагностика ПК
+            </button>
+            <button class="m-tab" onclick="selectManual(1, this)">
+              <span>ЭТАП 02</span>
+              Выбор Free или Pro-ключа
+            </button>
+            <button class="m-tab" onclick="selectManual(2, this)">
+              <span>ЭТАП 03</span>
+              Загрузка нейросетей в 1 клик
+            </button>
+            <button class="m-tab" onclick="selectManual(3, this)">
+              <span>ЭТАП 04</span>
+              Подключение смартфона по QR
+            </button>
+          </div>
+          <div class="manual-body">
+            <div>
+              <h3 id="man-title" style="font-size:22px; margin-bottom:12px;">1. Скачай установщик и запусти от администратора</h3>
+              <p id="man-text" style="font-size:15px; color:var(--text-muted); margin-bottom:18px;">
+                После запуска TheBrandAI_Setup_Win64.exe встроенный сканер за 2 секунды проверяет видеокарту, версию драйверов, объём оперативной памяти и свободное место на SSD. Тебе не нужно ставить Python или настраивать переменные среды вручную.
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button onclick="openDownload('TheBrandAI_Setup_Win64.exe')" class="btn btn-primary">Скачать установщик</button>
+                <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost">Взять ключ в боте</a>
+              </div>
+            </div>
+            <div class="manual-terminal typing-cursor" id="man-term"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мобильный доступ по QR -->
     <section id="mobile-qr" class="reveal">
       <div class="container">
         <div class="qr-spotlight">
@@ -831,28 +1108,28 @@
               Твой домашний ПК в кармане — вход с телефона за 3 секунды по QR-коду
             </h2>
             <p style="font-size:15px; color:var(--text-muted);">
-              Не нужно настраивать роутер, покупать белый IP-адрес или ставить сложные VPN-клиенты. В Pro-редакции тебе выделяется персональный защищённый порт на VPS-сервере.
+              Не нужно настраивать роутер, покупать белый IP-адрес или ставить VPN-клиенты. В Pro-редакции тебе выделяется персональный защищённый порт на VPS-сервере.
             </p>
             <div class="qr-steps">
               <div class="qr-step">
                 <span class="qr-num">01</span>
                 <div>
-                  <strong style="font-size:14px;">Открой вкладку «QR-туннель» на ПК</strong>
-                  <p style="font-size:13px; color:var(--text-muted);">Установщик автоматически поднимает шифрованный канал между твоим компьютером и облачным шлюзом.</p>
+                  <strong style="font-size:14px; display:block; margin-bottom:4px;">Открой «QR-туннель» на ПК</strong>
+                  <p style="font-size:13px; color:var(--text-muted);">Программа поднимает шифрованный мост между домашним ПК и шлюзом.</p>
                 </div>
               </div>
               <div class="qr-step">
                 <span class="qr-num">02</span>
                 <div>
-                  <strong style="font-size:14px;">Наведи камеру iPhone или Android</strong>
-                  <p style="font-size:13px; color:var(--text-muted);">Полноценный веб-интерфейс TheBrand AI открывается прямо в браузере смартфона через мобильный интернет или Wi-Fi.</p>
+                  <strong style="font-size:14px; display:block; margin-bottom:4px;">Наведи камеру телефона</strong>
+                  <p style="font-size:13px; color:var(--text-muted);">Интерфейс открывается в Safari или Chrome через мобильный интернет.</p>
                 </div>
               </div>
               <div class="qr-step">
                 <span class="qr-num">03</span>
                 <div>
-                  <strong style="font-size:14px;">Используй мощь 32B-моделей откуда угодно</strong>
-                  <p style="font-size:13px; color:var(--text-muted);">На учёбе, в дороге или на работе ты отправляешь запросы со смартфона, а вычисления идут на твоей домашней видеокарте.</p>
+                  <strong style="font-size:14px; display:block; margin-bottom:4px;">Считай на своей GPU</strong>
+                  <p style="font-size:13px; color:var(--text-muted);">Отправляешь запросы с телефона, а вычисления идут на твоей видеокарте.</p>
                 </div>
               </div>
             </div>
@@ -861,8 +1138,7 @@
           <div class="phone-card">
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#c084fc;">MOBILE BRIDGE · PRO</div>
             <div class="qr-svg-box">
-              <!-- Стилизованный векторный QR -->
-              <svg viewBox="0 0 100 100" width="144" height="144" fill="#090514">
+              <svg viewBox="0 0 100 100" width="140" height="140" fill="#090514">
                 <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#090514" stroke-width="6"/>
                 <rect x="14" y="14" width="10" height="10" fill="#6d28d9"/>
                 <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#090514" stroke-width="6"/>
@@ -883,20 +1159,22 @@
       </div>
     </section>
 
-    <!-- Развёрнутый подбор под железо -->
+    <!-- Подбор под железо -->
     <section id="hardware" class="reveal">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Совместимость и производительность</div>
-          <h2>Подробный подбор моделей под твой ПК</h2>
-          <p>Установщик автоматически определяет объём видеопамяти (VRAM) и оперативки, выставляя оптимальное квантование без вылетов.</p>
+          <div>
+            <div class="sec-kicker">Совместимость и производительность</div>
+            <h2>Подробный подбор моделей под твой ПК</h2>
+          </div>
+          <p>Выбери объём видеопамяти (VRAM), чтобы увидеть список рекомендуемых моделей, скорость и требования к ОЗУ.</p>
         </div>
         <div class="vram-panel">
           <div class="pills">
             <button class="pill" onclick="pickVram('4gb', this)">4 ГБ VRAM / Только CPU</button>
             <button class="pill active" onclick="pickVram('8gb', this)">8 ГБ VRAM (Средний ПК)</button>
             <button class="pill" onclick="pickVram('12gb', this)">12–16 ГБ VRAM (Игровой)</button>
-            <button class="pill" onclick="pickVram('24gb', this)">24+ ГБ VRAM (Рабочая станция)</button>
+            <button class="pill" onclick="pickVram('24gb', this)">24+ ГБ VRAM (Станция)</button>
           </div>
           <div class="vram-grid" id="vram-box">
             <div>
@@ -925,13 +1203,15 @@
       </div>
     </section>
 
-    <!-- Редакции + Сравнительная таблица -->
+    <!-- Редакции + Сравнительная таблица на ВСЮ ШИРИНУ (100%) -->
     <section id="pricing" class="reveal">
       <div class="container">
-        <div class="sec-head" style="text-align:center;">
-          <div class="sec-kicker">Редакции</div>
-          <h2>Начни бесплатно или открой весь арсенал Pro</h2>
-          <p style="margin:0 auto;">Лицензионный ключ с привязкой к железу выдаётся мгновенно в Telegram-боте.</p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Редакции</div>
+            <h2>Начни бесплатно или открой весь арсенал Pro</h2>
+          </div>
+          <p>Лицензионный ключ с привязкой к железу выдаётся мгновенно в Telegram-боте.</p>
         </div>
 
         <div class="plans">
@@ -977,13 +1257,12 @@
           </div>
         </div>
 
-        <!-- Таблица отличий -->
         <table class="compare-table">
           <thead>
             <tr>
-              <th>Функция системы</th>
-              <th>Free</th>
-              <th style="color:#c084fc;">Pro Edition</th>
+              <th style="width:45%;">Функция системы</th>
+              <th style="width:25%;">Free</th>
+              <th style="width:30%; color:#c084fc;">Pro Edition</th>
             </tr>
           </thead>
           <tbody>
@@ -1012,17 +1291,62 @@
               <td>—</td>
               <td>Включено</td>
             </tr>
+            <tr>
+              <td>Участие в ежемесячном розыгрыше ключей</td>
+              <td>—</td>
+              <td>1 билет за каждые 100 ₽ пополнения</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- Ежемесячный розыгрыш ключей и калькулятор билетов -->
+    <section id="raffle" class="reveal">
+      <div class="container">
+        <div class="raffle-panel">
+          <div>
+            <div class="sec-kicker">Бонусная система сообщества</div>
+            <h2 style="font-size:clamp(26px, 3.4vw, 38px); font-weight:800; letter-spacing:-0.03em; margin-bottom:12px;">
+              Ежемесячный розыгрыш Pro-ключей и призов
+            </h2>
+            <p style="font-size:15px; color:var(--text-muted);">
+              За каждые <b>100 ₽</b> пополнения баланса или покупки в <b>@TheBrandAI_bot</b> тебе автоматически начисляется <b>1 лотерейный билет</b>. Итоги подводятся 1-го числа каждого месяца в официальном Telegram-канале.
+            </p>
+            <div class="countdown-row">
+              <div class="cd-box"><div class="cd-val" id="cd-days">19</div><div class="cd-lbl">Дней</div></div>
+              <div class="cd-box"><div class="cd-val" id="cd-hours">14</div><div class="cd-lbl">Часов</div></div>
+              <div class="cd-box"><div class="cd-val" id="cd-mins">38</div><div class="cd-lbl">Минут</div></div>
+              <div class="cd-box"><div class="cd-val" id="cd-secs">45</div><div class="cd-lbl">Секунд</div></div>
+            </div>
+            <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-primary">Получить билеты в боте</a>
+          </div>
+
+          <div class="ticket-calc">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#c084fc; margin-bottom:6px;">
+              КАЛЬКУЛЯТОР БИЛЕТОВ
+            </div>
+            <div style="font-size:15px; color:#e2e8f0;">
+              Сумма пополнения: <b id="sum-val" style="color:#fff; font-size:20px;">500 ₽</b>
+            </div>
+            <input type="range" min="100" max="5000" step="100" value="500" class="range-slider" oninput="calcTickets(this.value)" />
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
+              <span style="font-size:13px; color:var(--text-muted);">Твои билеты в розыгрыше:</span>
+              <span id="ticket-count" style="font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:#c084fc;">5 билетов</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ на всю ширину -->
     <section id="faq" class="reveal">
       <div class="container">
-        <div class="sec-head" style="text-align:center;">
-          <div class="sec-kicker">Вопросы и ответы</div>
-          <h2>Частые вопросы перед установкой</h2>
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Вопросы и ответы</div>
+            <h2>Частые вопросы перед установкой</h2>
+          </div>
         </div>
         <div class="faq-list">
           <div class="faq-item open" onclick="this.classList.toggle('open')">
@@ -1041,15 +1365,15 @@
       </div>
     </section>
 
-    <!-- Баннер Telegram-канала -->
+    <!-- Баннер Telegram-канала на всю ширину -->
     <section class="reveal" style="padding-top:0; border-top:none;">
       <div class="container">
         <div class="tg-banner">
           <div>
             <div class="sec-kicker">Сообщество и обновления</div>
             <h3 style="font-size:22px; margin-bottom:6px;">Официальный Telegram-канал TheBrand AI</h3>
-            <p style="font-size:14px; color:var(--text-muted); max-width:560px;">
-              Новые сборки установщика, гайды по настройке нейросетей под разное железо, новости релизов и раздачи тестовых Pro-ключей.
+            <p style="font-size:14px; color:var(--text-muted); max-width:640px;">
+              Новые сборки установщика, гайды по настройке нейросетей под разное железо, итоги ежемесячных розыгрышей и раздачи тестовых Pro-ключей.
             </p>
           </div>
           <a href="https://t.me/TheBrandAI_channel" target="_blank" class="btn btn-primary">
@@ -1111,6 +1435,7 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    // Живая печать в первом окне
     const scenes = [
       {
         q: 'Напиши асинхронный парсер с ротацией прокси на Python',
@@ -1131,7 +1456,7 @@
     ];
 
     let typeTimer = null;
-    function typeText(el, text) {
+    function typeText(el, text, speed = 15) {
       clearInterval(typeTimer);
       el.textContent = '';
       let i = 0;
@@ -1139,18 +1464,61 @@
         el.textContent += text.charAt(i);
         i++;
         if (i >= text.length) clearInterval(typeTimer);
-      }, 15);
+      }, speed);
     }
 
     function selectScene(index, btn) {
       document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('scene-q').textContent = scenes[index].q;
-      typeText(document.getElementById('scene-a'), scenes[index].a);
+      typeText(document.getElementById('scene-a'), scenes[index].a, 14);
     }
+    typeText(document.getElementById('scene-a'), scenes[0].a, 14);
 
-    typeText(document.getElementById('scene-a'), scenes[0].a);
+    // Живая печать в интерактивном мануале
+    const manualData = [
+      {
+        title: '1. Скачай установщик и запусти от администратора',
+        text: 'Встроенный сканер за 2 секунды проверяет видеокарту, версию драйверов, объём ОЗУ и свободное место на SSD. Никакой ручной установки Python и консольных команд.',
+        log: '> [INIT] Запуск диагностики оборудования...\n> [GPU] Обнаружен ускоритель (VRAM 8192 MB)\n> [RAM] Доступно 16.0 GB системной памяти\n> [OK] Оптимальный профиль: Q4_K_M / Hybrid GPU'
+      },
+      {
+        title: '2. Выбери бесплатный старт или активируй Pro-ключ',
+        text: 'На первом шаге мастера можно сразу запустить бесплатную редакцию или вставить лицензионный ключ формата THEBRAND-XXXX-XXXX-XXXX из бота для разблокировки всех 24 моделей и VPS-туннеля.',
+        log: '> [AUTH] Проверка ключа THEBRAND-****-****-PRO...\n> [VPS] Лицензия подтверждена. Привязка к HWID выполнена\n> [UNLOCK] Открыты 24 модели + 5 Abliterated\n> [PORT] Выделен персональный туннель для смартфона'
+      },
+      {
+        title: '3. Загрузи нужную нейросеть в один клик',
+        text: 'Выбери модель в каталоге под свою задачу — программирование, работа с PDF, анализ скриншотов или общение без цензуры. Установщик сам скачает веса и запустит локальный сервер.',
+        log: '> [PULL] Загрузка Qwen-2.5-Coder-14B-Instruct.gguf...\n> [HASH] Контрольная сумма SHA-256 проверена\n> [ENGINE] Выгрузка слоёв в видеопамять (CUDA/Vulkan)\n> [READY] Локальный сервер запущен на localhost:8080'
+      },
+      {
+        title: '4. Отсканируй QR-код камерой телефона и работай откуда угодно',
+        text: 'Открой вкладку мобильного моста в программе, наведи камеру iPhone или Android на QR-код и используй мощность своего домашнего ПК в дороге, на учёбе или на работе.',
+        log: '> [BRIDGE] Инициализация шифрованного VPS-канала...\n> [QR] Сгенерирован токен сессии (действителен 24/7)\n> [MOBILE] Подключено устройство: iOS / Android Client\n> [STREAM] Готов к приёму запросов со смартфона'
+      }
+    ];
 
+    let manTimer = null;
+    function selectManual(idx, btn) {
+      document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('man-title').textContent = manualData[idx].title;
+      document.getElementById('man-text').textContent = manualData[idx].text;
+      const el = document.getElementById('man-term');
+      clearInterval(manTimer);
+      el.innerText = '';
+      let i = 0;
+      const txt = manualData[idx].log;
+      manTimer = setInterval(() => {
+        el.innerText += txt.charAt(i);
+        i++;
+        if (i >= txt.length) clearInterval(manTimer);
+      }, 12);
+    }
+    selectManual(0, document.querySelector('.m-tab'));
+
+    // Подбор железа
     const vramInfo = {
       '4gb': {
         title: 'Для 4 ГБ VRAM или запуска на процессоре (CPU):',
@@ -1216,6 +1584,32 @@
       `;
     }
 
+    // Калькулятор билетов розыгрыша
+    function calcTickets(val) {
+      document.getElementById('sum-val').textContent = val + ' ₽';
+      const count = Math.floor(val / 100);
+      const word = count === 1 ? 'билет' : (count >= 2 && count <= 4 ? 'билета' : 'билетов');
+      document.getElementById('ticket-count').textContent = count + ' ' + word;
+    }
+
+    // Таймер до 1-го числа следующего месяца
+    function updateCountdown() {
+      const now = new Date();
+      const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const diff = nextMonth - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Модальное окно загрузки
     function openDownload(filename) {
       document.getElementById('dlMeta').innerHTML = `Файл: ${filename}<br />Платформа: Windows 10 / 11 (x64)<br />Редакции: Free (встроено) / Pro (по ключу)`;
       document.getElementById('dlModal').classList.add('open');
