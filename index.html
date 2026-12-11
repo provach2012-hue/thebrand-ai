@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheBrand AI — Локальный ИИ-центр на вашем ПК</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #18181c;
+      --border: #27272a;
+      --border-light: #3f3f46;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --pro: #f59e0b;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-light);
+    }
+
+    .btn-pro {
+      background: var(--pro);
+      color: #09090b;
+    }
+
+    .btn-pro:hover {
+      background: #d97706;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.12), transparent 60%);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Preview Mockup */
+    .preview-wrap {
+      margin-top: 56px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+      text-align: left;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #27272a;
+    }
+
+    .window-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .window-body {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 320px;
+    }
+
+    .sidebar-mock {
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-item {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mock-item.active {
+      background: #1f1f23;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .chat-mock {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .msg-user {
+      background: #1d4ed8;
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .msg-ai {
+      background: #18181c;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .specs-strip {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Features */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 560px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.05), var(--surface) 40%);
+    }
+
+    .tier-name {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .price-card.featured .tier-name {
+      color: var(--pro);
+    }
+
+    .price-val {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .price-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+      font-size: 14px;
+    }
+
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .step-num {
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .window-body {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-mock {
+        display: none;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">TB</span>
+        <span>TheBrand AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#install">Установка</a>
+        <a href="https://t.me/KERACL" target="_blank">Поддержка</a>
+      </nav>
+      <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-primary">Открыть в Telegram</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Локальный инференс · Без подписок на облака и цензуры</span>
+        </div>
+        <h1>Ваш личный ИИ-центр на Windows в один клик</h1>
+        <p>
+          Автоматическая диагностика видеокарты, установка 24 нейросетей, чтение PDF,
+          живой веб-поиск и защищённый доступ к домашнему ПК со смартфона по QR-коду.
+        </p>
+        <div class="hero-actions">
+          <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-primary">
+            Скачать установщик (Windows)
+          </a>
+          <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-secondary">
+            Взять тест Pro на 24 часа
+          </a>
+        </div>
+        <div class="hero-meta">
+          Поддержка NVIDIA (CUDA), AMD (ROCm / Vulkan) и CPU · Windows 10 / 11 (x64)
+        </div>
+
+        <div class="preview-wrap">
+          <div class="window-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="window-title">TheBrand AI Studio — localhost:8080 · GPU: Auto-Detected</div>
+            <div class="window-title">PRO ACTIVE</div>
+          </div>
+          <div class="window-body">
+            <div class="sidebar-mock">
+              <div class="mock-item active">● Qwen 2.5 Coder 32B</div>
+              <div class="mock-item">○ DeepSeek R1 14B</div>
+              <div class="mock-item">○ Llama 3.3 Vision</div>
+              <div class="mock-item">○ Mistral Abliterated</div>
+              <div class="mock-item" style="margin-top:auto; color:#10b981;">📱 QR-туннель активен</div>
+            </div>
+            <div class="chat-mock">
+              <div>
+                <div class="msg msg-user">Проанализируй прикреплённый договор PDF и найди скрытые штрафы</div>
+                <div class="msg msg-ai">
+                  Документ обработан локально (18 страниц). Найдены 3 критических пункта в разделах 4.2 и 7.1:
+                  автопродление за 14 дней и неустойка 0.5% в день. Выгрузить краткую сводку?
+                </div>
+              </div>
+              <div class="specs-strip">
+                <span>⚡ Скорость: 48.2 tok/s</span>
+                <span>🔒 100% локально в вашей ОЗУ/VRAM</span>
+                <span>🌐 Web-поиск: Вкл</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Всё готово из коробки</h2>
+          <p>Никаких терминалов, ручной настройки Python и поиска весов моделей — установщик сам подберёт конфигурацию под ваше железо.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Умная диагностика железа</h3>
+            <p>Определяет объём видеопамяти (VRAM), оперативной памяти и архитектуру GPU, рекомендуя оптимальные модели без вылетов.</p>
+          </div>
+          <div class="card">
+            <h3>Доступ с телефона по QR</h3>
+            <p>Подключайтесь к мощностям своего домашнего ПК из любой точки мира через встроенный VPS-туннель прямо с экрана смартфона.</p>
+          </div>
+          <div class="card">
+            <h3>Файлы, зрение и веб-поиск</h3>
+            <p>Загружайте PDF-документы, таблицы, скриншоты и фото, а также подключайте актуальный поиск в интернете с источниками.</p>
+          </div>
+          <div class="card">
+            <h3>Модели без цензуры</h3>
+            <p>В Pro-редакции доступны специализированные сборники (Abliterated) и тяжёлые модели от 14B до 32B параметров.</p>
+          </div>
+          <div class="card">
+            <h3>Приватность данных</h3>
+            <p>Ваши переписки, код и рабочие документы обрабатываются на вашем компьютере и не уходят на серверы третьих лиц.</p>
+          </div>
+          <div class="card">
+            <h3>Админ-панель и мониторинг</h3>
+            <p>Контроль нагрузки на видеокарту, логов запросов и активных сессий в реальном времени прямо в интерфейсе.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head" style="text-align:center;">
+          <h2>Прозрачные редакции</h2>
+          <p style="margin:0 auto;">Начните бесплатно или откройте полный арсенал моделей и удалённый доступ с телефона.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="tier-name">Free Edition</div>
+              <div class="price-val">0 ₽</div>
+              <div class="price-desc">Базовый локальный запуск для знакомства с системой</div>
+              <ul class="feat-list">
+                <li><span class="check">✓</span> Автоматическая установка движка на Windows</li>
+                <li><span class="check">✓</span> Базовые лёгкие модели (до 8B параметров)</li>
+                <li><span class="check">✓</span> Локальный веб-интерфейс на ПК</li>
+                <li><span class="check">✓</span> Базовая работа с текстом и кодом</li>
+              </ul>
+            </div>
+            <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-secondary" style="width:100%;">
+              Скачать бесплатно
+            </a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <div class="tier-name">Pro Edition</div>
+              <div class="price-val">Полный доступ</div>
+              <div class="price-desc">Привязка ключа к железу ПК · Мгновенная выдача в боте</div>
+              <ul class="feat-list">
+                <li><span class="check">✓</span> Все 24 нейросети (включая 14B–32B)</li>
+                <li><span class="check">✓</span> 5 моделей «без цензуры» (Abliterated)</li>
+                <li><span class="check">✓</span> Зрение (Vision) и чтение PDF-документов</li>
+                <li><span class="check">✓</span> Живой веб-поиск в реальном времени</li>
+                <li><span class="check">✓</span> Личный VPS-туннель + вход с телефона по QR</li>
+                <li><span class="check">✓</span> Админ-панель с мониторингом и логами</li>
+              </ul>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-pro" style="width:100%;">
+                Купить Pro-ключ
+              </a>
+              <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-secondary" style="width:100%;">
+                Тест Pro на 24 часа бесплатно
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>Запуск за 3 минуты</h2>
+          <p>Весь процесс автоматизирован в графическом мастере установки.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <div class="step-num">ШАГ 01</div>
+            <h3>Скачайте установщик</h3>
+            <p>Заберите актуальный дистрибутив в Telegram-боте @TheBrandAI_bot и запустите от имени администратора.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">ШАГ 02</div>
+            <h3>Выберите редакцию</h3>
+            <p>Укажите Free или вставьте лицензионный ключ формата THEBRAND-XXXX-XXXX-XXXX для активации Pro.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">ШАГ 03</div>
+            <h3>Работайте с ПК и телефона</h3>
+            <p>После установки откроется локальный интерфейс и QR-код для мгновенного подключения со смартфона.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 TheBrand AI. Все права защищены.</div>
+      <div style="display:flex; gap:20px;">
+        <a href="https://t.me/TheBrandAI_bot" target="_blank">Telegram-бот</a>
+        <a href="https://t.me/KERACL" target="_blank">Поддержка (@KERACL)</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
