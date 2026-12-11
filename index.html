@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TheBrand AI — Локальный ИИ-центр для Windows</title>
-  <!-- Фирменная аватарочка (Favicon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%235b21b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090612'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M16 22h16v4h-6v18h-4V26h-6v-4zm20 0h9c4.5 0 7 2.2 7 5.6 0 2.5-1.4 4.2-3.6 4.9 2.7.7 4.4 2.6 4.4 5.4 0 3.8-2.9 6.1-7.7 6.1H36V22zm4 9h4.5c2.2 0 3.5-1 3.5-2.7 0-1.7-1.3-2.6-3.5-2.6H40V31zm0 9.3h5c2.4 0 3.8-1.1 3.8-2.9 0-1.8-1.4-2.8-3.8-2.8h-5v5.7z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <!-- Изометрический 3D-куб (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080510'/%3E%3Cpolygon points='32,12 50,22 32,32 14,22' fill='%23c084fc'/%3E%3Cpolygon points='14,22 32,32 32,52 14,42' fill='%237c3aed'/%3E%3Cpolygon points='50,22 32,32 32,52 50,42' fill='%234c1d95'/%3E%3Cpolyline points='14,22 32,32 50,22' fill='none' stroke='%23f3e8ff' stroke-width='1.5'/%3E%3Cline x1='32' y1='32' x2='32' y2='52' stroke='%23f3e8ff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #06040b;
-      --surface: rgba(16, 12, 28, 0.78);
-      --surface-solid: #100c1c;
-      --surface-hover: #18122b;
-      --border: rgba(139, 92, 246, 0.16);
-      --border-bright: rgba(168, 85, 247, 0.45);
+      --bg: #05030a;
+      --surface: rgba(16, 11, 28, 0.78);
+      --surface-solid: #0f0a1b;
+      --surface-elevated: #160f28;
+      --border: rgba(139, 92, 246, 0.18);
+      --border-bright: rgba(168, 85, 247, 0.48);
       --text: #f8fafc;
-      --text-muted: #948ea8;
+      --text-muted: #9890ad;
       --purple: #8b5cf6;
       --purple-bright: #a855f7;
       --emerald: #10b981;
@@ -31,22 +31,21 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Интерактивное свечение за курсором */
     .cursor-glow {
       position: fixed;
-      width: 620px;
-      height: 620px;
+      width: 660px;
+      height: 660px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.11) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 65%);
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: -1;
-      transition: left 0.18s ease-out, top 0.18s ease-out;
+      transition: left 0.16s ease-out, top 0.16s ease-out;
     }
 
     .ambient-top {
@@ -54,9 +53,9 @@
       top: -240px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1000px;
-      height: 500px;
-      background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.22) 0%, transparent 70%);
+      width: 1080px;
+      height: 540px;
+      background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.24) 0%, transparent 72%);
       pointer-events: none;
       z-index: -2;
     }
@@ -64,15 +63,14 @@
     a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Плавное появление при скролле */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(24px);
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
@@ -80,12 +78,12 @@
       transform: translateY(0);
     }
 
-    /* Шапка */
+    /* Навигация */
     header {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(6, 4, 11, 0.82);
+      background: rgba(5, 3, 10, 0.84);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -94,37 +92,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 72px;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       font-weight: 800;
-      font-size: 19px;
+      font-size: 20px;
       letter-spacing: -0.03em;
     }
 
-    .logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #9333ea, #4c1d95);
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.3);
+    .cube-logo {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.45));
     }
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 26px;
       font-size: 14px;
       font-weight: 500;
       color: var(--text-muted);
@@ -137,7 +125,6 @@
       gap: 10px;
     }
 
-    /* Кнопки */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -155,11 +142,11 @@
     .btn-primary {
       background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
       color: #fff;
-      box-shadow: 0 4px 24px rgba(139, 92, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 24px rgba(139, 92, 246, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 32px rgba(168, 85, 247, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 34px rgba(168, 85, 247, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .btn-ghost {
@@ -168,13 +155,13 @@
       color: var(--text);
     }
     .btn-ghost:hover {
-      background: rgba(139, 92, 246, 0.1);
+      background: rgba(139, 92, 246, 0.12);
       border-color: var(--border-bright);
     }
 
-    /* Первый экран */
+    /* Hero */
     .hero {
-      padding: 84px 0 92px;
+      padding: 88px 0 96px;
       text-align: center;
     }
 
@@ -182,12 +169,12 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.08);
-      border: 1px solid var(--border);
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid var(--border-bright);
       font-size: 13px;
-      color: #d8b4fe;
+      color: #e9d5ff;
       margin-bottom: 26px;
     }
 
@@ -196,65 +183,64 @@
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
       animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
       70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     h1 {
-      font-size: clamp(36px, 5.2vw, 62px);
-      font-weight: 800;
+      font-size: clamp(36px, 5.4vw, 64px);
+      font-weight: 900;
       letter-spacing: -0.04em;
-      line-height: 1.08;
-      max-width: 860px;
+      line-height: 1.07;
+      max-width: 880px;
       margin: 0 auto 22px;
     }
 
     .grad-text {
-      background: linear-gradient(135deg, #ffffff 30%, #c084fc 80%, #9333ea 100%);
+      background: linear-gradient(135deg, #ffffff 28%, #c084fc 75%, #9333ea 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-desc {
-      font-size: 17px;
+      font-size: 18px;
       color: var(--text-muted);
-      max-width: 620px;
+      max-width: 650px;
       margin: 0 auto 36px;
     }
 
     .hero-buttons {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .hero-buttons .btn {
-      padding: 14px 26px;
+      padding: 15px 28px;
       font-size: 15px;
     }
 
     .hero-subline {
-      margin-top: 20px;
+      margin-top: 22px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    /* Живое превью приложения */
+    /* Превью студии */
     .showcase {
-      margin-top: 58px;
+      margin-top: 62px;
       background: var(--surface);
       backdrop-filter: blur(20px);
       border: 1px solid var(--border-bright);
       border-radius: 16px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 50px rgba(139, 92, 246, 0.12);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 55px rgba(139, 92, 246, 0.14);
       overflow: hidden;
       text-align: left;
     }
@@ -264,7 +250,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 13px 20px;
-      background: rgba(8, 5, 15, 0.92);
+      background: rgba(8, 5, 15, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -284,14 +270,14 @@
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: 250px 1fr;
-      min-height: 360px;
+      grid-template-columns: 260px 1fr;
+      min-height: 370px;
     }
 
     .side-nav {
       border-right: 1px solid var(--border);
       padding: 16px;
-      background: rgba(9, 6, 17, 0.55);
+      background: rgba(9, 6, 17, 0.6);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -313,7 +299,7 @@
     }
     .side-btn:hover { background: rgba(139, 92, 246, 0.08); color: #fff; }
     .side-btn.active {
-      background: rgba(139, 92, 246, 0.16);
+      background: rgba(139, 92, 246, 0.18);
       border-color: var(--border-bright);
       color: #fff;
       font-weight: 600;
@@ -323,7 +309,7 @@
       margin-top: auto;
       padding: 12px;
       border-radius: 10px;
-      background: rgba(139, 92, 246, 0.06);
+      background: rgba(139, 92, 246, 0.07);
       border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -344,7 +330,7 @@
       padding: 12px 16px;
       border-radius: 12px 12px 2px 12px;
       font-size: 14px;
-      max-width: 74%;
+      max-width: 75%;
       margin-left: auto;
       margin-bottom: 16px;
     }
@@ -357,7 +343,7 @@
       font-size: 14px;
       color: #e2e8f0;
       max-width: 88%;
-      min-height: 76px;
+      min-height: 82px;
     }
 
     .typing-cursor::after {
@@ -381,32 +367,32 @@
       color: var(--text-muted);
     }
 
-    /* Секции */
+    /* Общие стили секций */
     section {
-      padding: 88px 0;
+      padding: 96px 0;
       border-top: 1px solid var(--border);
     }
 
-    .sec-head { margin-bottom: 48px; }
+    .sec-head { margin-bottom: 52px; }
     .sec-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       font-weight: 600;
       color: #c084fc;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       margin-bottom: 8px;
     }
     .sec-head h2 {
-      font-size: clamp(26px, 3.6vw, 40px);
+      font-size: clamp(28px, 3.8vw, 42px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .sec-head p {
       font-size: 16px;
       color: var(--text-muted);
-      max-width: 560px;
+      max-width: 620px;
     }
 
     .cards-3 {
@@ -419,32 +405,88 @@
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 26px;
+      padding: 28px;
       transition: border-color 0.2s, transform 0.2s;
     }
     .card:hover {
       border-color: var(--border-bright);
       transform: translateY(-2px);
     }
-    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--text-muted); }
 
-    /* Подбор под железо */
+    /* Выделенный блок: Вход с телефона по QR */
+    .qr-spotlight {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, var(--surface-solid) 65%);
+      border: 1px solid var(--border-bright);
+      border-radius: 18px;
+      padding: 40px;
+    }
+
+    .qr-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .qr-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(8, 5, 16, 0.65);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+
+    .qr-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c084fc;
+      background: rgba(139, 92, 246, 0.16);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .phone-card {
+      background: #080511;
+      border: 2px solid var(--border-bright);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(168, 85, 247, 0.18);
+      text-align: center;
+    }
+
+    .qr-svg-box {
+      width: 168px;
+      height: 168px;
+      margin: 16px auto;
+      padding: 12px;
+      background: #fff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Подробный подбор под железо */
     .vram-panel {
       background: var(--surface-solid);
       border: 1px solid var(--border-bright);
       border-radius: 16px;
-      padding: 32px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 28px;
-      align-items: center;
+      padding: 36px;
     }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
     .pill {
-      padding: 9px 15px;
-      border-radius: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -454,32 +496,65 @@
       transition: all 0.15s;
     }
     .pill.active, .pill:hover {
-      background: rgba(139, 92, 246, 0.2);
+      background: rgba(139, 92, 246, 0.22);
       border-color: var(--purple-bright);
       color: #fff;
     }
 
-    .vram-out {
+    .vram-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
       background: #07040e;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 26px;
     }
 
-    /* Тарифы */
+    .model-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .m-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid var(--border);
+      color: #e9d5ff;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 22px;
+    }
+    .spec-list li b { color: #fff; }
+
+    /* Тарифы и развёрнутое сравнение Pro */
     .plans {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      max-width: 900px;
-      margin: 0 auto;
+      gap: 26px;
+      max-width: 960px;
+      margin: 0 auto 52px;
     }
 
     .plan {
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 34px;
+      padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -487,8 +562,8 @@
 
     .plan.pro {
       border-color: var(--purple-bright);
-      background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, var(--surface-solid) 45%);
-      box-shadow: 0 0 48px rgba(139, 92, 246, 0.12);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.13) 0%, var(--surface-solid) 48%);
+      box-shadow: 0 0 54px rgba(139, 92, 246, 0.15);
     }
 
     .plan-tag {
@@ -515,9 +590,62 @@
     .plan-ul li { display: flex; gap: 10px; }
     .plan-ul .ok { color: #c084fc; font-weight: 700; }
 
+    /* Таблица сравнения редакций */
+    .compare-table {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table th {
+      background: rgba(139, 92, 246, 0.08);
+      font-weight: 700;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      cursor: pointer;
+    }
+    .faq-q {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .faq-item.open .faq-a { display: block; }
+
     /* Баннер Telegram-канала */
     .tg-banner {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(16, 12, 28, 0.9));
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(16, 12, 28, 0.92));
       border: 1px solid var(--border-bright);
       border-radius: 16px;
       padding: 36px;
@@ -528,11 +656,11 @@
       flex-wrap: wrap;
     }
 
-    /* Модальное окно прямого скачивания */
+    /* Модальное окно загрузки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 2, 8, 0.82);
+      background: rgba(4, 2, 8, 0.84);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -550,12 +678,6 @@
       width: 100%;
       padding: 28px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
-      animation: popIn 0.2s ease-out;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
     }
 
     .modal-top {
@@ -572,7 +694,6 @@
       font-size: 22px;
       cursor: pointer;
     }
-    .close-btn:hover { color: #fff; }
 
     .file-meta {
       background: #080511;
@@ -588,7 +709,7 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 40px 0;
+      padding: 44px 0;
       font-size: 14px;
       color: var(--text-muted);
     }
@@ -600,8 +721,9 @@
       gap: 16px;
     }
 
-    @media (max-width: 860px) {
-      .cards-3, .vram-panel, .plans, .showcase-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .cards-3, .qr-spotlight, .vram-grid, .plans, .showcase-grid { grid-template-columns: 1fr; }
+      .spec-list { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
       .nav-links { display: none; }
     }
   </style>
@@ -613,18 +735,26 @@
   <header>
     <div class="container nav">
       <a href="#" class="logo">
-        <span class="logo-mark">TB</span>
+        <!-- Изометрический 3D-куб -->
+        <svg class="cube-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,6 56,19 32,32 8,19" fill="#c084fc"/>
+          <polygon points="8,19 32,32 32,58 8,45" fill="#7c3aed"/>
+          <polygon points="56,19 32,32 32,58 56,45" fill="#4c1d95"/>
+          <polyline points="8,19 32,32 56,19" stroke="#f3e8ff" stroke-width="1.5"/>
+          <line x1="32" y1="32" x2="32" y2="58" stroke="#f3e8ff" stroke-width="1.5"/>
+        </svg>
         <span>TheBrand <span style="color:#a855f7;">AI</span></span>
       </a>
       <nav class="nav-links">
-        <a href="#features">Возможности</a>
+        <a href="#mobile-qr">Доступ с телефона</a>
         <a href="#hardware">Совместимость</a>
-        <a href="#pricing">Редакции</a>
-        <a href="https://t.me/TheBrandAI_channel" target="_blank">Telegram-канал</a>
+        <a href="#pricing">Pro vs Free</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://t.me/TheBrandAI_channel" target="_blank">Канал</a>
       </nav>
       <div class="nav-actions">
         <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost">Бот ключей</a>
-        <button onclick="openDownload('Windows x64 Installer')" class="btn btn-primary">Скачать</button>
+        <button onclick="openDownload('TheBrandAI_Setup_Win64.exe')" class="btn btn-primary">Скачать</button>
       </div>
     </div>
   </header>
@@ -634,15 +764,15 @@
       <div class="container">
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          <span>Релиз 2026 · Автоустановка на Windows + доступ со смартфона по QR</span>
+          <span>Локальный ИИ-центр для Windows · Работает с ПК и смартфона по QR</span>
         </div>
         <h1>
           Твой личный ИИ-центр на ПК <br />
           <span class="grad-text">без подписок, лимитов и облаков</span>
         </h1>
         <p class="hero-desc">
-          Графический установщик сам проверит видеокарту, развернёт до 24 нейросетей,
-          подключит работу с PDF, веб-поиск и защищённый VPS-туннель для телефона.
+          Автоматический установщик сам проверит видеокарту, развернёт до 24 нейросетей,
+          подключит анализ PDF-документов, веб-поиск и личный VPS-туннель для входа с телефона.
         </p>
         <div class="hero-buttons">
           <button onclick="openDownload('TheBrandAI_Setup_Win64.exe')" class="btn btn-primary">
@@ -653,7 +783,7 @@
           </a>
         </div>
         <div class="hero-subline">
-          Windows 10 / 11 · NVIDIA (CUDA), AMD (ROCm / Vulkan) и CPU · Без привязки к зарубежным сервисам
+          Windows 10 / 11 · NVIDIA (CUDA), AMD (ROCm / Vulkan) и CPU · Полная приватность данных
         </div>
 
         <!-- Интерактивное превью -->
@@ -682,7 +812,7 @@
               </div>
               <div class="stage-foot">
                 <span>⚡ Локальный инференс на вашей GPU</span>
-                <span>🔒 Файлы не уходят на внешние серверы</span>
+                <span>🔒 Файлы не покидают ваш ПК</span>
                 <span>🌐 Живой поиск в сети: Вкл</span>
               </div>
             </div>
@@ -691,83 +821,127 @@
       </div>
     </section>
 
-    <section id="features" class="reveal">
+    <!-- Выделенная секция: Вход с телефона по QR -->
+    <section id="mobile-qr" class="reveal">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">Возможности</div>
-          <h2>Собрано в единый рабочий инструмент</h2>
-          <p>Не нужно ставить Python вручную, искать драйверы и настраивать порты — мастер установки делает всё за пару минут.</p>
-        </div>
-        <div class="cards-3">
-          <div class="card">
-            <h3>Диагностика железа</h3>
-            <p>Определяет видеокарту, объём видеопамяти (VRAM) и оперативки, автоматически подбирая модели без вылетов.</p>
+        <div class="qr-spotlight">
+          <div>
+            <div class="sec-kicker">Мобильный доступ в Pro</div>
+            <h2 style="font-size:clamp(26px, 3.4vw, 38px); font-weight:800; letter-spacing:-0.03em; margin-bottom:14px;">
+              Твой домашний ПК в кармане — вход с телефона за 3 секунды по QR-коду
+            </h2>
+            <p style="font-size:15px; color:var(--text-muted);">
+              Не нужно настраивать роутер, покупать белый IP-адрес или ставить сложные VPN-клиенты. В Pro-редакции тебе выделяется персональный защищённый порт на VPS-сервере.
+            </p>
+            <div class="qr-steps">
+              <div class="qr-step">
+                <span class="qr-num">01</span>
+                <div>
+                  <strong style="font-size:14px;">Открой вкладку «QR-туннель» на ПК</strong>
+                  <p style="font-size:13px; color:var(--text-muted);">Установщик автоматически поднимает шифрованный канал между твоим компьютером и облачным шлюзом.</p>
+                </div>
+              </div>
+              <div class="qr-step">
+                <span class="qr-num">02</span>
+                <div>
+                  <strong style="font-size:14px;">Наведи камеру iPhone или Android</strong>
+                  <p style="font-size:13px; color:var(--text-muted);">Полноценный веб-интерфейс TheBrand AI открывается прямо в браузере смартфона через мобильный интернет или Wi-Fi.</p>
+                </div>
+              </div>
+              <div class="qr-step">
+                <span class="qr-num">03</span>
+                <div>
+                  <strong style="font-size:14px;">Используй мощь 32B-моделей откуда угодно</strong>
+                  <p style="font-size:13px; color:var(--text-muted);">На учёбе, в дороге или на работе ты отправляешь запросы со смартфона, а вычисления идут на твоей домашней видеокарте.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="card">
-            <h3>Доступ с телефона по QR</h3>
-            <p>Персональный VPS-туннель позволяет общаться с твоим домашним ИИ со смартфона из любой точки мира.</p>
-          </div>
-          <div class="card">
-            <h3>Зрение и чтение PDF</h3>
-            <p>Анализ скриншотов, фотографий, таблиц и многостраничных PDF-документов прямо в локальном чате.</p>
-          </div>
-          <div class="card">
-            <h3>24 нейросети в каталоге</h3>
-            <p>От быстрых 7B-моделей для ноутбуков до флагманских 32B-сборок для программирования и сложных расчётов.</p>
-          </div>
-          <div class="card">
-            <h3>Модели без цензуры</h3>
-            <p>В Pro-редакции открыты 5 специальных моделей (Abliterated) без искусственных ограничений и отказов.</p>
-          </div>
-          <div class="card">
-            <h3>Живой веб-поиск</h3>
-            <p>При необходимости модель сама подтягивает свежую информацию из интернета с проверкой источников.</p>
+
+          <div class="phone-card">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#c084fc;">MOBILE BRIDGE · PRO</div>
+            <div class="qr-svg-box">
+              <!-- Стилизованный векторный QR -->
+              <svg viewBox="0 0 100 100" width="144" height="144" fill="#090514">
+                <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#090514" stroke-width="6"/>
+                <rect x="14" y="14" width="10" height="10" fill="#6d28d9"/>
+                <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#090514" stroke-width="6"/>
+                <rect x="76" y="14" width="10" height="10" fill="#6d28d9"/>
+                <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="#090514" stroke-width="6"/>
+                <rect x="14" y="76" width="10" height="10" fill="#6d28d9"/>
+                <rect x="42" y="10" width="6" height="18"/><rect x="52" y="14" width="6" height="10"/>
+                <rect x="10" y="42" width="18" height="6"/><rect x="34" y="42" width="12" height="12" fill="#7c3aed"/>
+                <rect x="54" y="42" width="16" height="6"/><rect x="78" y="42" width="12" height="14"/>
+                <rect x="42" y="62" width="8" height="16"/><rect x="56" y="58" width="14" height="8"/>
+                <rect x="76" y="66" width="16" height="8"/><rect x="56" y="76" width="20" height="14" fill="#6d28d9"/>
+              </svg>
+            </div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Прямое подключение к ПК</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#10b981;">● Шифрование канала · Без белого IP</div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Развёрнутый подбор под железо -->
     <section id="hardware" class="reveal">
       <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Совместимость и производительность</div>
+          <h2>Подробный подбор моделей под твой ПК</h2>
+          <p>Установщик автоматически определяет объём видеопамяти (VRAM) и оперативки, выставляя оптимальное квантование без вылетов.</p>
+        </div>
         <div class="vram-panel">
-          <div>
-            <div class="sec-kicker">Железо</div>
-            <h2 style="font-size:28px; margin-bottom:10px;">Что потянет твой компьютер?</h2>
-            <p style="font-size:14px; color:var(--text-muted);">Выбери объём видеопамяти (VRAM), чтобы посмотреть оптимальный режим:</p>
-            <div class="pills">
-              <button class="pill" onclick="pickVram('4gb', this)">4 ГБ / CPU</button>
-              <button class="pill active" onclick="pickVram('8gb', this)">8 ГБ VRAM</button>
-              <button class="pill" onclick="pickVram('12gb', this)">12–16 ГБ VRAM</button>
-              <button class="pill" onclick="pickVram('24gb', this)">24+ ГБ VRAM</button>
-            </div>
+          <div class="pills">
+            <button class="pill" onclick="pickVram('4gb', this)">4 ГБ VRAM / Только CPU</button>
+            <button class="pill active" onclick="pickVram('8gb', this)">8 ГБ VRAM (Средний ПК)</button>
+            <button class="pill" onclick="pickVram('12gb', this)">12–16 ГБ VRAM (Игровой)</button>
+            <button class="pill" onclick="pickVram('24gb', this)">24+ ГБ VRAM (Рабочая станция)</button>
           </div>
-          <div class="vram-out" id="vram-box">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#c084fc; margin-bottom:8px;">
-              Для видеокарт на 8 ГБ (RTX 3060 Ti / 4060 / RX 6600 / Vega 64):
+          <div class="vram-grid" id="vram-box">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#c084fc; margin-bottom:8px;">
+                Видеокарты 8 ГБ (RTX 3060 Ti / 4060 / RX 6600 / Vega 64):
+              </div>
+              <p style="font-size:14px; color:#e2e8f0;">
+                Идеальный баланс скорости и интеллекта. Модели <b>7B–9B</b> полностью помещаются в видеопамять и выдают мгновенный отклик, а тяжёлые <b>14B</b> запускаются в гибридном режиме (GPU + ОЗУ).
+              </p>
+              <div class="model-tags">
+                <span class="m-tag">Qwen 2.5 Coder 7B (Q6_K)</span>
+                <span class="m-tag">DeepSeek R1 14B (Q4_K_M)</span>
+                <span class="m-tag">Llama 3.2 Vision 11B</span>
+                <span class="m-tag">Mistral Abliterated 7B</span>
+              </div>
             </div>
-            <p style="font-size:14px; color:#e2e8f0;">
-              Высокая скорость на моделях <b>7B–9B (Q4_K_M / Q6_K)</b> и стабильная работа <b>14B (Q4)</b> с частичной выгрузкой в ОЗУ. Поддерживаются Vision и анализ PDF.
-            </p>
+            <ul class="spec-list">
+              <li>Скорость: <b>38–55 tok/s</b></li>
+              <li>Квантование: <b>Q4_K_M / Q6_K</b></li>
+              <li>Требуемая ОЗУ: <b>от 16 ГБ DDR4/DDR5</b></li>
+              <li>Место на SSD: <b>от 15 ГБ</b></li>
+              <li>Функции: <b>PDF + Vision + Web + QR</b></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Редакции + Сравнительная таблица -->
     <section id="pricing" class="reveal">
       <div class="container">
         <div class="sec-head" style="text-align:center;">
           <div class="sec-kicker">Редакции</div>
-          <h2>Начни бесплатно или открой Pro</h2>
-          <p style="margin:0 auto;">Лицензионный ключ с привязкой к ПК выдаётся мгновенно в Telegram-боте.</p>
+          <h2>Начни бесплатно или открой весь арсенал Pro</h2>
+          <p style="margin:0 auto;">Лицензионный ключ с привязкой к железу выдаётся мгновенно в Telegram-боте.</p>
         </div>
+
         <div class="plans">
           <div class="plan">
             <div>
               <div class="plan-tag">Free Edition</div>
               <div class="plan-title">Бесплатно</div>
-              <div class="plan-sub">Базовый локальный запуск для знакомства</div>
+              <div class="plan-sub">Базовый локальный старт без регистрации</div>
               <ul class="plan-ul">
-                <li><span class="ok">✓</span> Установщик для Windows с автонастройкой</li>
+                <li><span class="ok">✓</span> Графический установщик для Windows</li>
                 <li><span class="ok">✓</span> Базовые нейросети до 8B параметров</li>
                 <li><span class="ok">✓</span> Локальный веб-интерфейс в браузере</li>
                 <li><span class="ok">✓</span> Автодиагностика видеокарты</li>
@@ -802,9 +976,72 @@
             </div>
           </div>
         </div>
+
+        <!-- Таблица отличий -->
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Функция системы</th>
+              <th>Free</th>
+              <th style="color:#c084fc;">Pro Edition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Каталог нейросетей</td>
+              <td>Базовые (до 8B)</td>
+              <td>Все 24 модели (включая 14B–32B)</td>
+            </tr>
+            <tr>
+              <td>Модели без цензуры (Abliterated)</td>
+              <td>—</td>
+              <td>5 специализированных моделей</td>
+            </tr>
+            <tr>
+              <td>Доступ с телефона по QR-коду (VPS-туннель)</td>
+              <td>—</td>
+              <td>Включено (выделенный порт)</td>
+            </tr>
+            <tr>
+              <td>Чтение PDF-документов и зрение (Vision)</td>
+              <td>Ограничено</td>
+              <td>Без ограничений</td>
+            </tr>
+            <tr>
+              <td>Живой поиск в интернете</td>
+              <td>—</td>
+              <td>Включено</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
+      <div class="container">
+        <div class="sec-head" style="text-align:center;">
+          <div class="sec-kicker">Вопросы и ответы</div>
+          <h2>Частые вопросы перед установкой</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Нужен ли интернет для работы нейросетей после установки? <span>+</span></div>
+            <div class="faq-a">Нет. После скачивания выбранной модели весь инференс идёт полностью локально на вашей видеокарте и процессоре. Интернет нужен только для веб-поиска и подключения со смартфона через QR-туннель.</div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Подойдёт ли видеокарта AMD или встроенная графика? <span>+</span></div>
+            <div class="faq-a">Да. Установщик поддерживает видеокарты NVIDIA (CUDA), видеокарты AMD Radeon (через Vulkan / ROCm), а также запуск на процессоре (CPU) при наличии от 16 ГБ оперативной памяти.</div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">Как протестировать Pro-версию перед покупкой? <span>+</span></div>
+            <div class="faq-a">Откройте бота @TheBrandAI_bot и нажмите кнопку «Тест Pro на 24 часа» — система автоматически выдаст вам рабочий ключ и выделит порт для проверки всех функций.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Баннер Telegram-канала -->
     <section class="reveal" style="padding-top:0; border-top:none;">
       <div class="container">
         <div class="tg-banner">
@@ -834,7 +1071,7 @@
     </div>
   </footer>
 
-  <!-- Модальное окно скачивания -->
+  <!-- Модальное окно загрузки -->
   <div class="modal-backdrop" id="dlModal" onclick="if(event.target===this) closeDownload()">
     <div class="modal-card">
       <div class="modal-top">
@@ -850,7 +1087,6 @@
         Редакции: Free (встроено) / Pro (по ключу)
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <!-- Сюда подставишь прямую ссылку на .exe (GitHub Releases / Google Drive / VPS) -->
         <a href="#direct-download-link" id="directExeLink" class="btn btn-primary" style="width:100%;">
           Скачать напрямую (.exe)
         </a>
@@ -862,22 +1098,19 @@
   </div>
 
   <script>
-    // Плавное свечение за мышью
     const glow = document.getElementById('cursorGlow');
     window.addEventListener('mousemove', (e) => {
       glow.style.left = e.clientX + 'px';
       glow.style.top = e.clientY + 'px';
     });
 
-    // Анимация появления блоков при скролле
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Живая печать ответа в превью
     const scenes = [
       {
         q: 'Напиши асинхронный парсер с ротацией прокси на Python',
@@ -906,7 +1139,7 @@
         el.textContent += text.charAt(i);
         i++;
         if (i >= text.length) clearInterval(typeTimer);
-      }, 16);
+      }, 15);
     }
 
     function selectScene(index, btn) {
@@ -916,39 +1149,73 @@
       typeText(document.getElementById('scene-a'), scenes[index].a);
     }
 
-    // Запуск анимации при загрузке
     typeText(document.getElementById('scene-a'), scenes[0].a);
 
-    // Подбор железа
     const vramInfo = {
       '4gb': {
-        title: 'Для 4 ГБ VRAM или работы на процессоре (CPU):',
-        body: 'Быстрые компактные модели <b>3B–4B (Qwen 2.5 / Llama 3.2)</b> и квантованные <b>7B (Q3/Q4)</b> с использованием системной ОЗУ.'
+        title: 'Для 4 ГБ VRAM или запуска на процессоре (CPU):',
+        body: 'Быстрые компактные модели <b>3B–4B</b> для мгновенных ответов и квантованные <b>7B</b> с использованием системной оперативной памяти.',
+        tags: ['Qwen 2.5 3B (Q6_K)', 'Llama 3.2 3B', 'Phi-3.5 Mini 3.8B', 'Qwen 2.5 7B (Q3_K_M)'],
+        specs: [
+          'Скорость: <b>15–30 tok/s</b>',
+          'Квантование: <b>Q3_K_M / Q4_K_S</b>',
+          'Требуемая ОЗУ: <b>от 16 ГБ</b>',
+          'Место на SSD: <b>от 8 ГБ</b>',
+          'Режим: <b>CPU / Hybrid VRAM</b>'
+        ]
       },
       '8gb': {
-        title: 'Для видеокарт на 8 ГБ (RTX 3060 Ti / 4060 / RX 6600 / Vega 64):',
-        body: 'Высокая скорость на моделях <b>7B–9B (Q4_K_M / Q6_K)</b> и стабильная работа <b>14B (Q4)</b> с частичной выгрузкой в ОЗУ. Поддерживаются Vision и анализ PDF.'
+        title: 'Видеокарты 8 ГБ (RTX 3060 Ti / 4060 / RX 6600 / Vega 64):',
+        body: 'Идеальный баланс скорости и интеллекта. Модели <b>7B–9B</b> полностью помещаются в видеопамять и выдают мгновенный отклик, а тяжёлые <b>14B</b> запускаются в гибридном режиме (GPU + ОЗУ).',
+        tags: ['Qwen 2.5 Coder 7B (Q6_K)', 'DeepSeek R1 14B (Q4_K_M)', 'Llama 3.2 Vision 11B', 'Mistral Abliterated 7B'],
+        specs: [
+          'Скорость: <b>38–55 tok/s</b>',
+          'Квантование: <b>Q4_K_M / Q6_K</b>',
+          'Требуемая ОЗУ: <b>от 16 ГБ DDR4/DDR5</b>',
+          'Место на SSD: <b>от 15 ГБ</b>',
+          'Функции: <b>PDF + Vision + Web + QR</b>'
+        ]
       },
       '12gb': {
-        title: 'Для видеокарт на 12–16 ГБ (RTX 3060 12GB / 4070 / 4080 / RX 6800):',
-        body: 'Молниеносная работа всех <b>14B-моделей</b> целиком в видеопамяти и комфортный запуск <b>22B–32B (Q4)</b> для сложного кода.'
+        title: 'Видеокарты 12–16 ГБ (RTX 3060 12GB / 4070 / 4080 / RX 6800):',
+        body: 'Все <b>14B-модели</b> целиком помещаются в видеопамять без падения скорости, а сложные <b>22B–32B</b> уверенно работают для глубокого программирования и аналитики.',
+        tags: ['Qwen 2.5 Coder 14B (Q5_K_M)', 'Qwen 2.5 32B (Q4_K_M)', 'DeepSeek R1 14B (Q6_K)', 'Qwen Abliterated 14B'],
+        specs: [
+          'Скорость: <b>45–75 tok/s</b>',
+          'Квантование: <b>Q4_K_M / Q5_K_M</b>',
+          'Требуемая ОЗУ: <b>от 16–32 ГБ</b>',
+          'Место на SSD: <b>от 25 ГБ</b>',
+          'Функции: <b>Полный стек Pro</b>'
+        ]
       },
       '24gb': {
-        title: 'Для видеокарт на 24+ ГБ (RTX 3090 / 4090 / 7900 XTX):',
-        body: 'Максимальный режим: <b>32B-модели в высоком квантовании (Q5/Q6)</b> с расширенным контекстом без задержек.'
+        title: 'Видеокарты 24+ ГБ (RTX 3090 / 4090 / RX 7900 XTX):',
+        body: 'Флагманская производительность: тяжёлые <b>32B-модели</b> загружаются в VRAM целиком с высоким квантованием и длинным контекстом без задержек.',
+        tags: ['Qwen 2.5 32B (Q5_K_M)', 'Qwen Coder 32B (Q6_K)', 'DeepSeek R1 32B', 'Command-R 35B'],
+        specs: [
+          'Скорость: <b>50–90 tok/s</b>',
+          'Квантование: <b>Q5_K_M / Q6_K</b>',
+          'Требуемая ОЗУ: <b>от 32 ГБ</b>',
+          'Место на SSD: <b>от 40 ГБ</b>',
+          'Режим: <b>100% Pure VRAM</b>'
+        ]
       }
     };
 
     function pickVram(key, btn) {
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
+      const d = vramInfo[key];
       document.getElementById('vram-box').innerHTML = `
-        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#c084fc; margin-bottom:8px;">${vramInfo[key].title}</div>
-        <p style="font-size:14px; color:#e2e8f0;">${vramInfo[key].body}</p>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#c084fc; margin-bottom:8px;">${d.title}</div>
+          <p style="font-size:14px; color:#e2e8f0;">${d.body}</p>
+          <div class="model-tags">${d.tags.map(t => `<span class="m-tag">${t}</span>`).join('')}</div>
+        </div>
+        <ul class="spec-list">${d.specs.map(s => `<li>${s}</li>`).join('')}</ul>
       `;
     }
 
-    // Модальное окно загрузки
     function openDownload(filename) {
       document.getElementById('dlMeta').innerHTML = `Файл: ${filename}<br />Платформа: Windows 10 / 11 (x64)<br />Редакции: Free (встроено) / Pro (по ключу)`;
       document.getElementById('dlModal').classList.add('open');
