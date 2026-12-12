@@ -938,7 +938,7 @@
       </nav>
       <div class="nav-actions">
         <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost">Бот ключей</a>
-        <button onclick="openDownload('TheBrandAI_Setup_Win64.exe')" class="btn btn-primary">Скачать</button>
+        <button onclick="triggerDirectDownload('https://github.com/provach2012-hue/thebrand-ai/releases/download/v1.0.0/TheBrandAI_Setup.exe', 'TheBrandAI_Setup.exe')" class="btn btn-primary">Скачать</button>
       </div>
     </div>
   </header>
@@ -959,7 +959,7 @@
           подключит анализ PDF-документов, веб-поиск и личный VPS-туннель для входа с телефона.
         </p>
         <div class="hero-buttons">
-          <button onclick="openDownload('TheBrandAI_Setup_Win64.exe')" class="btn btn-primary">
+          <button onclick="triggerDirectDownload('https://github.com/provach2012-hue/thebrand-ai/releases/download/v1.0.0/TheBrandAI_Setup.exe', 'TheBrandAI_Setup.exe')" class="btn btn-primary">
             Скачать для Windows (x64)
           </button>
           <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost">
@@ -1088,7 +1088,7 @@
                 После запуска TheBrandAI_Setup_Win64.exe встроенный сканер за 2 секунды проверяет видеокарту, версию драйверов, объём оперативной памяти и свободное место на SSD. Тебе не нужно ставить Python или настраивать переменные среды вручную.
               </p>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button onclick="openDownload('TheBrandAI_Setup_Win64.exe')" class="btn btn-primary">Скачать установщик</button>
+                <button onclick="triggerDirectDownload('https://github.com/provach2012-hue/thebrand-ai/releases/download/v1.0.0/TheBrandAI_Setup.exe', 'TheBrandAI_Setup.exe')" class="btn btn-primary">Скачать установщик</button>
                 <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost">Взять ключ в боте</a>
               </div>
             </div>
@@ -1227,7 +1227,7 @@
                 <li><span class="ok">✓</span> Автодиагностика видеокарты</li>
               </ul>
             </div>
-            <button onclick="openDownload('TheBrandAI_Free_Setup.exe')" class="btn btn-ghost" style="width:100%;">
+            <button onclick="triggerDirectDownload('https://github.com/provach2012-hue/thebrand-ai/releases/download/v1.0.0/TheBrandAI_Setup.exe', 'TheBrandAI_Setup.exe')" class="btn btn-ghost" style="width:100%;">
               Скачать Free-версию
             </button>
           </div>
@@ -1375,7 +1375,7 @@
         Редакции: Free (встроено) / Pro (по ключу)
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <a href="https://github.com/provach2012-hue/thebrand-ai/releases/download/v1.0.0/TheBrandAI_Setup.exe" id="directExeLink" class="btn btn-primary" style="width:100%;">
+        <a href="https://github.com/provach2012-hue/thebrand-ai/releases/download/v1.0.0/TheBrandAI_Setup.exe" download="TheBrandAI_Setup.exe" id="directExeLink" class="btn btn-primary" style="width:100%;">
           Скачать напрямую (.exe)
         </a>
         <a href="https://t.me/TheBrandAI_bot" target="_blank" class="btn btn-ghost" style="width:100%;">
@@ -1565,6 +1565,65 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
+    function triggerDirectDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'TheBrandAI_Setup.exe';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // Автовосстановление состояния интерфейса, активной вкладки/сценария и превью при возврате или перезагрузке
+    (function setupAutoRestore() {
+      const STATE_KEY = 'thebrand_landing_state_v1';
+      function saveLandingState() {
+        try {
+          const activeBtn = document.querySelector('.side-btn.active');
+          const btns = Array.from(document.querySelectorAll('.side-btn'));
+          const sceneIdx = Math.max(0, btns.indexOf(activeBtn));
+          const activeMan = document.querySelector('.m-tab.active');
+          const mans = Array.from(document.querySelectorAll('.m-tab'));
+          const manIdx = Math.max(0, mans.indexOf(activeMan));
+          const pills = Array.from(document.querySelectorAll('.pill'));
+          const activePill = document.querySelector('.pill.active');
+          const vramKeys = ['4gb', '8gb', '12gb', '24gb'];
+          const vramKey = vramKeys[Math.max(0, pills.indexOf(activePill))] || '8gb';
+          const openFaqIdx = Array.from(document.querySelectorAll('.faq-item')).findIndex(x => x.classList.contains('open'));
+          localStorage.setItem(STATE_KEY, JSON.stringify({ sceneIdx, manIdx, vramKey, openFaqIdx }));
+        } catch {}
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (!raw) return;
+          const st = JSON.parse(raw);
+          const sBtns = document.querySelectorAll('.side-btn');
+          if (typeof st.sceneIdx === 'number' && sBtns[st.sceneIdx]) {
+            selectScene(st.sceneIdx, sBtns[st.sceneIdx]);
+          }
+          const mTabs = document.querySelectorAll('.m-tab');
+          if (typeof st.manIdx === 'number' && mTabs[st.manIdx]) {
+            selectManual(st.manIdx, mTabs[st.manIdx]);
+          }
+          const vramKeys = ['4gb', '8gb', '12gb', '24gb'];
+          const vPills = document.querySelectorAll('.pill');
+          const vIdx = vramKeys.indexOf(st.vramKey);
+          if (vIdx >= 0 && vPills[vIdx]) {
+            pickVram(st.vramKey, vPills[vIdx]);
+          }
+          if (typeof st.openFaqIdx === 'number' && st.openFaqIdx >= 0) {
+            const faqs = document.querySelectorAll('.faq-item');
+            faqs.forEach((f, i) => f.classList.toggle('open', i === st.openFaqIdx));
+          }
+        } catch {}
+      });
+
+      document.addEventListener('click', () => setTimeout(saveLandingState, 40));
+    })();
+
     // Модальное окно загрузки
     function openDownload(filename) {
       document.getElementById('dlMeta').innerHTML = `Файл: ${filename}<br />Платформа: Windows 10 / 11 (x64)<br />Редакции: Free (встроено) / Pro (по ключу)`;
@@ -1575,4 +1634,3 @@
     }
   </script>
 </body>
-</html>
